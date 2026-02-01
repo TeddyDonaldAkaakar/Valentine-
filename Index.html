@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffd1dc, #fbc2eb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Floating background hearts */
+.bg-heart {
+  position: absolute;
+  bottom: -10vh;
+  font-size: 18px;
+  opacity: 0.4;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(-120vh); }
+}
+
+/* Card */
+.card {
+  background: #fff;
+  width: 90%;
+  max-width: 420px;
+  padding: 25px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(255, 0, 120, 0.35);
+  z-index: 2;
+}
+
+/* Teddy */
+.teddy {
+  width: 130px;
+  margin: 0 auto 15px;
+}
+
+h1 {
+  color: #ff4d88;
+  font-size: 1.8rem;
+  text-shadow: 0 0 8px rgba(255, 77, 136, 0.5);
+  margin-bottom: 20px;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+button {
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff5f9e, #ff85b3);
+  color: white;
+  box-shadow: 0 8px 20px rgba(255, 0, 120, 0.4);
+  transition: transform 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.1) rotate(-2deg);
+}
+
+/* Message */
+.message {
+  margin-top: 18px;
+  font-size: 1.3rem;
+  color: #ff4d88;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: 0.6s ease;
+  text-shadow: 0 0 8px rgba(255, 77, 136, 0.6);
+}
+
+.message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Heart balloons */
+.balloon {
+  position: fixed;
+  bottom: -60px;
+  padding: 10px 14px;
+  background: pink;
+  color: white;
+  font-size: 0.9rem;
+  border-radius: 18px;
+  animation: balloonUp 6s linear forwards;
+  box-shadow: 0 8px 20px rgba(255, 0, 120, 0.4);
+}
+
+@keyframes balloonUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background hearts -->
+<script>
+for (let i = 0; i < 25; i++) {
+  const h = document.createElement("div");
+  h.className = "bg-heart";
+  h.textContent = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = 14 + Math.random() * 20 + "px";
+  h.style.animationDuration = 6 + Math.random() * 6 + "s";
+  document.body.appendChild(h);
+}
+</script>
+
+<div class="card">
+
+  <!-- Teddy Bear SVG -->
+  <svg class="teddy" viewBox="0 0 200 200">
+    <circle cx="60" cy="60" r="30" fill="#c68642"/>
+    <circle cx="140" cy="60" r="30" fill="#c68642"/>
+    <circle cx="100" cy="100" r="60" fill="#d9a066"/>
+    <circle cx="80" cy="90" r="8" fill="#000"/>
+    <circle cx="120" cy="90" r="8" fill="#000"/>
+    <ellipse cx="100" cy="115" rx="15" ry="10" fill="#000"/>
+    <circle cx="100" cy="110" r="5" fill="#fff"/>
+    <text x="100" y="155" text-anchor="middle" font-size="16">💖</text>
+  </svg>
+
+  <h1>Patricia ❤️<br>Will you be my Valentine?</h1>
+
+  <div class="buttons">
+    <button onclick="yesClicked()">Yes</button>
+    <button onclick="yesClicked()">Yes</button>
+  </div>
+
+  <div class="message" id="msg">
+    Thank you for your choice! I love you ❤️
+  </div>
+
+</div>
+
+<script>
+/* Romantic chime sound */
+function playRomanticSound() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+  const gain = ctx.createGain();
+  gain.gain.value = 0;
+  gain.connect(ctx.destination);
+
+  const osc1 = ctx.createOscillator();
+  const osc2 = ctx.createOscillator();
+
+  osc1.type = "sine";
+  osc2.type = "sine";
+
+  osc1.frequency.value = 523; // C5
+  osc2.frequency.value = 659; // E5 (romantic harmony)
+
+  osc1.connect(gain);
+  osc2.connect(gain);
+
+  osc1.start();
+  osc2.start();
+
+  gain.gain.linearRampToValueAtTime(0.25, ctx.currentTime + 0.1);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.2);
+
+  osc1.stop(ctx.currentTime + 1.2);
+  osc2.stop(ctx.currentTime + 1.2);
+}
+
+/* Yes action */
+function yesClicked() {
+  playRomanticSound();
+  document.getElementById("msg").classList.add("show");
+
+  for (let i = 0; i < 8; i++) {
+    const b = document.createElement("div");
+    b.className = "balloon";
+    b.textContent = "❤️ I love you";
+    b.style.left = Math.random() * 90 + "vw";
+    b.style.background = `hsl(${330 + Math.random()*30},100%,75%)`;
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 6000);
+  }
+}
+</script>
+
+</body>
+</html>
